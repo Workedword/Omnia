@@ -99,16 +99,18 @@ Feature availability varies by platform, source, and account configuration. The 
 
 ## Try the new TV experience
 
-[**Omnia TV 0.3.34 Beta**](https://github.com/Workedword/Omnia/releases/tag/v0.3.34%2Btv) brings **Streams**, **Omnia TV** and **OmniaTube** together with direct section switching and a cleaner remote interface.
+[**Omnia TV 0.3.39 Beta**](https://github.com/Workedword/Omnia/releases/tag/v0.3.39%2Btv) brings **Streams**, **IPTV** and **YTube** together with direct section switching.
 
 - **Streams:** compact catalog, add-on, Discover and Library controls; shared Day/Night appearance; watched-history clearing that retains unfinished Continue Watching.
-- **Omnia TV:** Live TV and Guide in one destination, retained video preview/fullscreen, poster-grid or compact-list libraries, channel organization and source guide controls. Portal/vMAC, playlists and Xtream remain supported.
-- **OmniaTube:** Home and Search together, compact native player menus, remembered quality, queue controls and optional SponsorBlock, DeArrow and muted previews.
-- **Provider replay:** browse available portal archive dates and return to live. Rewind uses the player's available live window or cache.
+- **IPTV:** live preview, provider Movies and Series, compact or two-column title lists, episode ordering, favourites and channel organization. Portal/vMAC, playlists and Xtream remain supported.
+- **YTube:** Home and Search together, expanded caption controls, Audio Only artwork, Lyrics mode, queue and playlist controls.
+- **Navigation:** compact menus and improved search-focus handling.
+
+[**Download the TV beta APK**](https://github.com/Workedword/Omnia/releases/download/v0.3.39%2Btv/Omnia-TV-0.3.39.apk) · [Release notes and checksums](https://github.com/Workedword/Omnia/releases/tag/v0.3.39%2Btv)
 
 Select **Settings → About → Update channel → Beta** and check for updates. Install over your existing TV app to retain its data. Stable TV updates remain on **0.3.27**.
 
-This beta is for **Fire Stick / Android TV**. Provider compatibility, Series, guide and replay availability vary by subscription, device and network. Optional external video-account sign-in is not included. The phone and iOS apps retain their current releases.
+This beta is for **Fire Stick / Android TV**. Provider libraries, guide/replay data and formats depend on your subscription, device and network. Watch Party remains unavailable. The phone and iOS apps retain their current releases.
 
 ## Get started
 

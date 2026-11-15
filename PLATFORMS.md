@@ -14,15 +14,15 @@ Requires Android 7.0 or later on Android TV or an Android-based Fire TV device. 
 
 ### Try the TV beta
 
-[Omnia TV 0.3.32 Beta](https://github.com/Workedword/Omnia/releases/tag/v0.3.32%2Btv) offers Streams, Omnia TV and OmniaTube as optional sections.
+[Omnia TV 0.3.39 Beta](https://github.com/Workedword/Omnia/releases/tag/v0.3.39%2Btv) offers three optional sections: **Streams**, **IPTV** and **YTube**.
 
-**Omnia TV** supports portal setup with a persistent virtual MAC, playlist URLs/files and Xtream accounts. Give the displayed virtual MAC to your provider, save the portal, then choose Connect after activation. Use Categories, Channels, Guide, Favourites and Recent to browse your sources. XMLTV programme information is available when supplied.
+- **Streams** brings catalogs, add-ons, Discover, Library and playback together.
+- **IPTV** supports portal setup with a persistent virtual MAC, playlist URLs/files and Xtream accounts. Give the displayed virtual MAC to your provider, save the portal, then connect after activation. Browse the provider's live channels, Movies and Series where supplied, with preview, favourites, episode ordering and compact or poster views.
+- **YTube** offers video browsing, channel and playlist navigation, caption controls, queue management and Audio Only playback.
 
-**OmniaTube** has video shelves for Home, Live, Music, Gaming, News and Sports, with channel and playlist browsing. Its keyboard opens only when you choose Search. Google account sign-in is not included.
+The beta includes compact section menus, search-focus repairs and provider-library return after VOD playback. Guide and replay availability depend on the source. Open **Guide** within IPTV Settings for setup help.
 
-The 0.3.32 beta adds portal Movies and Series with provider categories, paged posters, seasons and episodes where supplied. Use Previous, Next or Channels from live playback, and open **Guide** in TV Settings for IPTV setup and troubleshooting. Large portal channel lists load without keeping the full provider response in memory.
-
-Select **Settings → About → Update channel → Beta** for in-app test updates. Portal compatibility depends on your provider, and Tube playback needs normal-device feedback. The full visual redesign is ongoing, and compact poster labels can be clipped. Xtream currently supports live TV. Catch-up, a timeline guide, portal-supplied programme data, Tube account/library features and live add-on routing remain in development. These sections are TV-only for now; the phone and iOS packages keep their current interface. Stable TV updates remain on 0.3.27.
+[Download the TV beta APK](https://github.com/Workedword/Omnia/releases/download/v0.3.39%2Btv/Omnia-TV-0.3.39.apk), or select **Settings → About → Update channel → Beta** for in-app beta updates. Install over the existing app and keep its data. This is a beta for device feedback; Watch Party remains unavailable. These sections are TV-only for now. Stable TV updates remain on **0.3.27**.
 
 ## Android
 
