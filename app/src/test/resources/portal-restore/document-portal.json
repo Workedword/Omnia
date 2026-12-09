@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "config": {
+    "portal_url": "https://portal.invalid",
+    "mac": "02:00:00:00:00:01"
+  }
+}
