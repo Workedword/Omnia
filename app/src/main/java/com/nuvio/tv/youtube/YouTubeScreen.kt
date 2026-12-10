@@ -9,6 +9,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
@@ -111,6 +112,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -1235,7 +1237,11 @@ private fun AccountRow(title: String, detail: String?, avatar: String?, modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
             .background(CardBg)
-            .border(2.dp, if (focused) Color.White else Color.Transparent, RoundedCornerShape(12.dp))
+            .border(
+                if (focused) NuvioTheme.focusRing.border(2.dp)
+                else BorderStroke(2.dp, Color.Transparent),
+                RoundedCornerShape(12.dp)
+            )
             .onFocusChanged { focused = it.isFocused }
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
@@ -1293,7 +1299,11 @@ private fun TabChip(
         modifier = Modifier
             .clip(RoundedCornerShape(20.dp))
             .background(if (selected) YtRed else CardBg)
-            .border(2.dp, if (focused) Color.White else Color.Transparent, RoundedCornerShape(20.dp))
+            .border(
+                if (focused) NuvioTheme.focusRing.border(2.dp)
+                else BorderStroke(2.dp, Color.Transparent),
+                RoundedCornerShape(20.dp)
+            )
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .focusProperties {
                 if (upFocusRequester != null) up = upFocusRequester
@@ -1328,7 +1338,11 @@ private fun IconChip(
             .size(46.dp)
             .clip(CircleShape)
             .background(CardBg)
-            .border(2.dp, if (focused) Color.White else Color.Transparent, CircleShape)
+            .border(
+                if (focused) NuvioTheme.focusRing.border(2.dp)
+                else BorderStroke(2.dp, Color.Transparent),
+                CircleShape
+            )
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .focusProperties { if (downFocusRequester != null) down = downFocusRequester }
             .onFocusChanged { focused = it.isFocused }
@@ -1376,7 +1390,11 @@ private fun AccountChip(
         Modifier
             .clip(RoundedCornerShape(24.dp))
             .background(if (focused) Color(0xFF303036) else CardBg)
-            .border(2.dp, if (focused) Color.White else Color.Transparent, RoundedCornerShape(24.dp))
+            .border(
+                if (focused) NuvioTheme.focusRing.border(2.dp)
+                else BorderStroke(2.dp, Color.Transparent),
+                RoundedCornerShape(24.dp)
+            )
             .focusProperties { if (downFocusRequester != null) down = downFocusRequester }
             .onFocusChanged { focused = it.isFocused }
             .clickable(onClick = onClick)
@@ -1599,7 +1617,11 @@ private fun MenuRow(
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
             .background(if (focused) Color(0xFF34343A) else Color.Transparent)
-            .border(2.dp, if (focused) Color.White else Color.Transparent, RoundedCornerShape(8.dp))
+            .border(
+                if (focused) NuvioTheme.focusRing.border(2.dp)
+                else BorderStroke(2.dp, Color.Transparent),
+                RoundedCornerShape(8.dp)
+            )
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged {
                 focused = it.isFocused

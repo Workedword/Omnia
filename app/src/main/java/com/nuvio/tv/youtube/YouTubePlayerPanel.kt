@@ -6,6 +6,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -57,6 +58,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.ui.res.stringResource
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
@@ -528,7 +530,11 @@ private fun RecommendationCard(
             .width(220.dp)
             .clip(RoundedCornerShape(10.dp))
             .background(RowBg)
-            .border(2.dp, if (focused) Color.White else Color.Transparent, RoundedCornerShape(10.dp))
+            .border(
+                if (focused) NuvioTheme.focusRing.border(2.dp)
+                else BorderStroke(2.dp, Color.Transparent),
+                RoundedCornerShape(10.dp)
+            )
             .clickable(onClick = onClick)
             .focusable()
             .onFocusChanged { focused = it.isFocused }
@@ -581,7 +587,11 @@ private fun ChannelRecommendationCard(
             .width(220.dp)
             .clip(RoundedCornerShape(10.dp))
             .background(RowBg)
-            .border(2.dp, if (focused) Color.White else Color.Transparent, RoundedCornerShape(10.dp))
+            .border(
+                if (focused) NuvioTheme.focusRing.border(2.dp)
+                else BorderStroke(2.dp, Color.Transparent),
+                RoundedCornerShape(10.dp)
+            )
             .clickable(onClick = onClick)
             .focusable()
             .onFocusChanged { focused = it.isFocused }
@@ -639,7 +649,11 @@ private fun SortBar(sort: Int, focused: Boolean) {
         Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .border(2.dp, if (focused) Color.White else Color.Transparent, RoundedCornerShape(10.dp))
+            .border(
+                if (focused) NuvioTheme.focusRing.border(2.dp)
+                else BorderStroke(2.dp, Color.Transparent),
+                RoundedCornerShape(10.dp)
+            )
             .padding(horizontal = 8.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically

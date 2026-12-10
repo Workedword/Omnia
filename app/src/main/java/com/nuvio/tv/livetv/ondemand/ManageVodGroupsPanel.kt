@@ -51,6 +51,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.tv.material3.Icon
 import com.nuvio.tv.livetv.ui.LiveText
+import com.nuvio.tv.livetv.ui.liveFocusRing
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** The parts of a group's line, left to right. */
@@ -316,7 +317,7 @@ private fun ToggleSwitch(on: Boolean, focused: Boolean, onClick: () -> Unit) {
             .clip(RoundedCornerShape(12.dp))
             .clickable(onClick = onClick)
             .background(if (on) colors.Secondary else Color.White.copy(alpha = 0.18f))
-            .border(if (focused) 2.dp else 0.dp, if (focused) colors.FocusRing else Color.Transparent, RoundedCornerShape(12.dp))
+            .liveFocusRing(focused, RoundedCornerShape(12.dp))
             .padding(3.dp),
         contentAlignment = if (on) Alignment.CenterEnd else Alignment.CenterStart
     ) {

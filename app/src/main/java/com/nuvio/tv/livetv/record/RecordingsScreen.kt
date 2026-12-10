@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.record
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
@@ -61,9 +62,11 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import coil3.compose.AsyncImage
 import com.nuvio.tv.livetv.ui.LIVE_RED
+import com.nuvio.tv.livetv.ui.GuideGlassEdge
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.liveCorner
 import com.nuvio.tv.livetv.ui.guideBackdrop
+import com.nuvio.tv.livetv.ui.liveFocusRing
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -935,7 +938,7 @@ internal fun PillButton(
             .height(44.dp)
             .clip(shape)
             .background(bg)
-            .border(2.dp, if (focused) colors.FocusRing else com.nuvio.tv.livetv.ui.GuideGlassEdge, shape)
+            .liveFocusRing(focused, shape, BorderStroke(1.dp, GuideGlassEdge))
             .onFocusChanged { focused = it.isFocused; onFocus(it.isFocused) }
             .onPreviewKeyEvent { e ->
                 if (e.type == KeyEventType.KeyDown && e.key == Key.Menu) { onMenu(); true } else false
@@ -1025,7 +1028,7 @@ internal fun RecordedCard(
             Modifier
                 .fillMaxWidth()
                 .aspectRatio(16f / 9f)
-                .border(2.dp, if (focused) colors.FocusRing else Color.Transparent, shape)
+                .liveFocusRing(focused, shape)
         ) {
             resumeFraction?.let { f ->
                 ProgressLine(

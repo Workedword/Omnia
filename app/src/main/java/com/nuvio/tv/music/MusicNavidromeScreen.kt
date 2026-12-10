@@ -3,6 +3,7 @@ package com.nuvio.tv.music
 import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -72,6 +73,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.google.zxing.BarcodeFormat
@@ -988,7 +990,11 @@ private fun NavidromeBackButton(onClick: () -> Unit) {
             .size(38.dp)
             .clip(CircleShape)
             .background(if (focused) Color.White else MusicPalette.surfaceRaised)
-            .border(2.dp, if (focused) Color.White else MusicPalette.border, CircleShape)
+            .border(
+                if (focused) NuvioTheme.focusRing.border(2.dp)
+                else BorderStroke(2.dp, MusicPalette.border),
+                CircleShape
+            )
             .onFocusChanged { focused = it.isFocused }
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
@@ -1010,7 +1016,11 @@ private fun NavidromeCloseButton(modifier: Modifier = Modifier, onClick: () -> U
             .size(40.dp)
             .clip(CircleShape)
             .background(if (focused) Color.White else MusicPalette.surfaceRaised)
-            .border(2.dp, if (focused) Color.White else MusicPalette.border, CircleShape)
+            .border(
+                if (focused) NuvioTheme.focusRing.border(2.dp)
+                else BorderStroke(2.dp, MusicPalette.border),
+                CircleShape
+            )
             .onFocusChanged { focused = it.isFocused }
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center

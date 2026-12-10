@@ -3,6 +3,7 @@ package com.nuvio.tv.livetv.ui
 import com.nuvio.tv.livetv.model.EpgProgram
 
 import android.view.LayoutInflater
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
@@ -38,6 +39,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
@@ -538,16 +540,30 @@ private fun workOutTitleMarks(title: String): TitleMarks {
 /** The red of the LIVE tag (the same everywhere, whatever the theme). */
 internal val LIVE_RED = Color(0xFFE53935)
 
+/**
+ * The one focus hairline for Live TV, Calendar, Recordings and On Demand. The token clamps the
+ * width to 1 dp; [unfocused] keeps each surface's idle edge unchanged.
+ */
+@Composable
+internal fun Modifier.liveFocusRing(
+    focused: Boolean,
+    shape: Shape,
+    unfocused: BorderStroke? = null,
+): Modifier {
+    val stroke = if (focused) NuvioTheme.focusRing.border(2.dp) else unfocused
+    return if (stroke == null) this else border(stroke, shape)
+}
+
 /** A small rounded tag on a program or in the info panel (LIVE, NEW, HD…). */
 @Composable
-internal fun LiveTag(text: String, background: Color, color: Color, modifier: Modifier = Modifier) {
+internal fun LiveTag(text: String, background: Color, color: Color, modifier: Modifier = Modifier, size: TextUnit = 12.sp) {
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(5.dp))
             .background(background)
             .padding(horizontal = 6.dp, vertical = 1.dp)
     ) {
-        Text(text = text, color = color, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1)
+        Text(text = text, color = color, fontSize = size, fontWeight = FontWeight.ExtraBold, maxLines = 1)
     }
 }
 

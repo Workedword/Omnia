@@ -1,8 +1,8 @@
 package com.nuvio.tv.livetv.calendar
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -34,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.livetv.record.LiveTvNotice
+import com.nuvio.tv.livetv.ui.liveFocusRing
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.launch
@@ -268,20 +270,21 @@ private fun GuideChip(text: String, onFocused: () -> Unit, onClick: () -> Unit, 
     val shape = RoundedCornerShape(50)
     Row(
         Modifier
+            .heightIn(min = 48.dp)
             .clip(shape)
-            // Solid, so it reads on any picture: white with dark text when highlighted.
-            .background(if (focused) Color.White else Color(0xFF2A2A30))
-            .border(1.dp, if (focused) Color.Transparent else Color.White.copy(alpha = 0.35f), shape)
+            // A solid theme surface with the focus token, so it reads over any picture.
+            .background(if (focused) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundElevated)
+            .liveFocusRing(focused, shape, BorderStroke(1.dp, NuvioTheme.colors.Border))
             .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocused() }
             .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick, onLongClick = onLongClick)
-            .padding(horizontal = 12.dp, vertical = 5.dp),
+            .padding(horizontal = 14.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(Modifier.size(9.dp).clip(RoundedCornerShape(50)).background(Color(0xFFE53935)))
+        Box(Modifier.size(9.dp).clip(RoundedCornerShape(50)).background(NuvioTheme.colors.Error))
         Spacer(Modifier.width(7.dp))
         androidx.tv.material3.Text(
-            text, fontSize = 13.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
-            color = if (focused) Color(0xFF111111) else Color.White, maxLines = 1
+            text, fontSize = 16.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+            color = NuvioTheme.colors.TextPrimary, maxLines = 1
         )
     }
 }

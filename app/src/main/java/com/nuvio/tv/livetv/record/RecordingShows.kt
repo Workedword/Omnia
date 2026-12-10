@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.sp
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.guideBackdrop
 import com.nuvio.tv.livetv.ui.liveCorner
+import com.nuvio.tv.livetv.ui.liveFocusRing
 import com.nuvio.tv.ui.theme.NuvioTheme
 import java.util.Locale
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -155,7 +156,7 @@ internal fun RecordedFolderCard(
                     .padding(top = 10.dp)
                     .fillMaxWidth()
                     .aspectRatio(16f / 9f)
-                    .border(2.dp, if (focused) colors.FocusRing else androidx.compose.ui.graphics.Color.Transparent, shape)
+                    .liveFocusRing(focused, shape)
             ) {
                 if (fresh > 0) {
                     Box(

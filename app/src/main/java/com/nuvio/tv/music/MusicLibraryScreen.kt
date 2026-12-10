@@ -2,6 +2,7 @@ package com.nuvio.tv.music
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -61,6 +62,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.R
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
@@ -546,7 +548,11 @@ private fun LibraryRailAccount(
             .height(88.dp)
             .clip(shape)
             .background(if (focused) MusicPalette.surfaceFocused else MusicPalette.surface)
-            .border(2.dp, if (focused) Color.White else MusicPalette.border, shape)
+            .border(
+                if (focused) NuvioTheme.focusRing.border(2.dp)
+                else BorderStroke(2.dp, MusicPalette.border),
+                shape
+            )
             .onFocusChanged { focused = it.isFocused }
             .clickable { if (accountName == null) onSignIn() else onManage() }
             .padding(horizontal = 14.dp),
@@ -842,7 +848,11 @@ private fun LibraryTileCard(
             }
             .clip(shape)
             .background(if (focused) MusicPalette.surfaceFocused else Color.Transparent)
-            .border(2.dp, if (focused) Color.White else Color.Transparent, shape)
+            .border(
+                if (focused) NuvioTheme.focusRing.border(2.dp)
+                else BorderStroke(2.dp, Color.Transparent),
+                shape
+            )
             .onFocusChanged { focused = it.isFocused }
             .clickable(onClick = item.onClick)
             .padding(6.dp)

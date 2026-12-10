@@ -248,7 +248,7 @@ android {
         minSdk = 24
         targetSdk = 36
         versionCode = 1081
-        versionName = "0.4.0"
+        versionName = "0.4.0-beta.2"
 
         buildConfigField("String", "PARENTAL_GUIDE_API_URL", "\"${localProperties.getProperty("PARENTAL_GUIDE_API_URL", "")}\"")
         buildConfigField("String", "INTRODB_API_URL", "\"${localProperties.getProperty("INTRODB_API_URL", "")}\"")
@@ -530,7 +530,7 @@ val livetvSyncUrl = (findProperty("livetvSyncUrl") as String?)
     ?: "https://nuvioone-sync.nuviotv-sync.workers.dev"
 android.defaultConfig.buildConfigField("String", "LIVETV_SYNC_URL", "\"$livetvSyncUrl\"")
 
-val livetvBuildNumber = (findProperty("livetvBuildNumber") as String?)?.toIntOrNull() ?: 0
+val livetvBuildNumber = (findProperty("livetvBuildNumber") as String?)?.toIntOrNull() ?: 1
 android.defaultConfig.versionCode = (android.defaultConfig.versionCode ?: 1) * 100 + livetvBuildNumber
 (findProperty("livetvVersionName") as String?)?.takeIf { it.isNotBlank() }?.let {
     android.defaultConfig.versionName = it

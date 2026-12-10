@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.settings
 
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
@@ -330,7 +331,11 @@ internal fun ArrowButton(up: Boolean, enabled: Boolean, onClick: () -> Unit) {
             .size(46.dp)
             .clip(shape)
             .background(colors.background)
-            .border(if (focused) 2.dp else 0.dp, colors.border, shape)
+            .border(
+                if (focused) NuvioTheme.focusRing.border(2.dp)
+                else BorderStroke(0.dp, Color.Transparent),
+                shape
+            )
             .onFocusChanged { focused = it.isFocused }
             .combinedClickable(
                 interactionSource = remember { MutableInteractionSource() },

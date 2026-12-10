@@ -2,9 +2,9 @@
 
 package com.nuvio.tv.livetv.home
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.focusRestorer
@@ -62,6 +62,7 @@ import com.nuvio.tv.livetv.sports.SportsBadge
 import com.nuvio.tv.livetv.sports.SportsCatalog
 import com.nuvio.tv.livetv.sports.SportsWatchGame
 import com.nuvio.tv.livetv.sports.SportsWatchViewModel
+import com.nuvio.tv.livetv.ui.liveFocusRing
 import com.nuvio.tv.livetv.sports.StateBadge
 import com.nuvio.tv.livetv.sports.StripGameCard
 import com.nuvio.tv.livetv.sports.TeamBand
@@ -263,8 +264,7 @@ private fun Modifier.homeCardFrame(focused: Boolean, corner: Dp, background: Col
         .clip(shape)
         .background(background)
         .then(
-            if (focused) Modifier.border(2.dp, NuvioTheme.focusRing.brush(), shape)
-            else Modifier.border(1.dp, Color.White.copy(alpha = 0.16f), shape)
+            Modifier.liveFocusRing(focused, shape, BorderStroke(1.dp, Color.White.copy(alpha = 0.16f)))
         )
 }
 

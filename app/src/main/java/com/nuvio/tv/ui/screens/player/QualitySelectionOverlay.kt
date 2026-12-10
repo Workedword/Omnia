@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.player
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -31,6 +32,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 
 /**
@@ -81,7 +83,11 @@ internal fun QualitySelectionOverlay(
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(10.dp))
                             .background(if (focused) Color(0x33FFFFFF) else Color.Transparent)
-                            .border(2.dp, if (focused) Color.White else Color.Transparent, RoundedCornerShape(10.dp))
+                            .border(
+                                if (focused) NuvioTheme.focusRing.border(2.dp)
+                                else BorderStroke(2.dp, Color.Transparent),
+                                RoundedCornerShape(10.dp)
+                            )
                             .then(if (i == startIndex) Modifier.focusRequester(focusRequester) else Modifier)
                             .onFocusChanged { focused = it.isFocused }
                             .clickable { onSelected(row.height) }

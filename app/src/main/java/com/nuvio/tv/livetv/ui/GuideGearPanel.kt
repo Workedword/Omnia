@@ -1,9 +1,9 @@
 package com.nuvio.tv.livetv.ui
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.filled.Settings
@@ -200,7 +200,7 @@ internal fun GuideGearButton(modifier: Modifier = Modifier, onOpen: () -> Unit, 
             .size(34.dp)
             .clip(shape)
             .background(cell.background)
-            .border(if (focused) 2.dp else 1.dp, if (focused) cell.border else GuideGlassEdge, shape)
+            .liveFocusRing(focused, shape, BorderStroke(1.dp, GuideGlassEdge))
             .onFocusChanged { focused = it.isFocused }
             .onPreviewKeyEvent { e ->
                 if (e.key == Key.DirectionDown) {
@@ -235,7 +235,7 @@ internal fun GuideMultiviewButton(modifier: Modifier = Modifier, onOpen: () -> U
     val multiviewDescription = stringResource(R.string.iptv_gg_multiview)
     Box(
         modifier.size(34.dp).clip(shape).background(cell.background)
-            .border(if (focused) 2.dp else 1.dp, if (focused) cell.border else GuideGlassEdge, shape)
+            .liveFocusRing(focused, shape, BorderStroke(1.dp, GuideGlassEdge))
             .semantics { contentDescription = multiviewDescription }
             .onFocusChanged { focused = it.isFocused }
             .onPreviewKeyEvent { event ->
@@ -285,7 +285,7 @@ internal fun GuideRecordingsButton(modifier: Modifier = Modifier, onOpen: () -> 
             .size(34.dp)
             .clip(shape)
             .background(cell.background)
-            .border(if (focused) 2.dp else 1.dp, if (focused) cell.border else GuideGlassEdge, shape)
+            .liveFocusRing(focused, shape, BorderStroke(1.dp, GuideGlassEdge))
             .onFocusChanged { focused = it.isFocused }
             .onPreviewKeyEvent { e ->
                 if (e.key == Key.DirectionDown) {

@@ -1279,12 +1279,11 @@ private fun RecentSearchesSection(
                                 }
                             }
                             .onFocusChanged { isRemoveFocused = it.isFocused }
-                            .size(36.dp)
+                            .size(48.dp)
                             .then(
                                 if (isRemoveFocused) {
                                     Modifier.border(
-                                        width = NuvioTheme.spacing.xxs,
-                                        color = NuvioTheme.colors.FocusRing,
+                                        border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
                                         shape = RoundedCornerShape(NuvioTheme.radii.md)
                                     )
                                 } else {

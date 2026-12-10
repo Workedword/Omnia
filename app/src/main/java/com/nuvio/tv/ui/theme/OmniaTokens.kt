@@ -27,9 +27,11 @@ object OmniaPalette {
     val HairlineStrong = Paper.copy(alpha = 0.24f)
     val SurfaceVariant = Color(0xFF1E1C1B)
     val BrandRed = Color(0xFFFF454F)
-    /** Owner note 2026-12-07: the focus/selection ring is a brighter red than the brand action red. */
+    /** Owner note 2026-12-07: the focus/selection ring is a brighter red than the brand action red.
+     *  Owner note 2026-12-09: both stops must hold 3:1 on white artwork; #FF5A63 is the light end,
+     *  the second stop is darker rather than lighter. */
     val BrandRedBright = Color(0xFFFF5A63)
-    val BrandRedBrightStop = Color(0xFFFF7A82)
+    val BrandRedBrightStop = Color(0xFFE84A55)
     val RedDeep = Color(0xFFB3121B)
     val LiveAmber = Color(0xFFF0A63C)
     val OkGreen = Color(0xFF8FD3A3)

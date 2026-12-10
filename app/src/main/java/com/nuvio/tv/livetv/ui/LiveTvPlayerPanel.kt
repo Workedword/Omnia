@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -323,26 +324,26 @@ internal fun LiveTvPlayerPanel(
                                     Spacer(Modifier.width(8.dp))
                                 }
                                 if (showNumber) {
-                                    LiveText("${channel.number}", size = 13.sp, weight = FontWeight.Bold, color = colors.TextPrimary)
+                                    LiveText("${channel.number}", size = 16.sp, weight = FontWeight.Bold, color = colors.TextPrimary)
                                     Spacer(Modifier.width(6.dp))
                                 }
-                                LiveText(channel.name, size = 13.sp, color = colors.TextSecondary, maxLines = 1, modifier = Modifier.widthIn(max = 320.dp))
+                                LiveText(channel.name, size = 18.sp, color = colors.TextSecondary, maxLines = 1, modifier = Modifier.widthIn(max = 320.dp))
                                 Spacer(Modifier.width(10.dp))
                             }
                             // The channel's group (e.g. "US | Sports"): a small tag, cut short if it's long.
                             if (groupName != null) {
                                 LiveText(
                                     groupName,
-                                    size = 10.sp, weight = FontWeight.Bold, color = Color.White.copy(alpha = 0.9f), maxLines = 1,
+                                    size = 14.sp, weight = FontWeight.Bold, color = Color.White.copy(alpha = 0.9f), maxLines = 1,
                                     modifier = Modifier.widthIn(max = 200.dp).clip(RoundedCornerShape(5.dp)).background(Color.White.copy(alpha = 0.14f)).padding(horizontal = 6.dp, vertical = 1.dp)
                                 )
                                 Spacer(Modifier.width(10.dp))
                             }
                             if (showTags) {
                                 when (mode) {
-                                    PanelMode.LIVE -> LiveTag("● LIVE", LIVE_RED, Color.White)
-                                    PanelMode.CATCHUP -> LiveTag(stringResource(R.string.iptv_ge_tag_catchup), accent, colors.OnSecondary)
-                                    PanelMode.SHIFT -> LiveTag(timeline?.status?.uppercase() ?: stringResource(R.string.iptv_panel_paused_live), Color.White.copy(alpha = 0.22f), Color.White)
+                                    PanelMode.LIVE -> LiveTag("● LIVE", LIVE_RED, Color.White, size = 14.sp)
+                                    PanelMode.CATCHUP -> LiveTag(stringResource(R.string.iptv_ge_tag_catchup), accent, colors.OnSecondary, size = 14.sp)
+                                    PanelMode.SHIFT -> LiveTag(timeline?.status?.uppercase() ?: stringResource(R.string.iptv_panel_paused_live), Color.White.copy(alpha = 0.22f), Color.White, size = 14.sp)
                                 }
                                 // The score first, so a long line of chips can't push it off the bar.
                                 if (mode == PanelMode.LIVE) com.nuvio.tv.livetv.sports.SportsScoreTag(channel.key)
@@ -357,7 +358,7 @@ internal fun LiveTvPlayerPanel(
                     val line = listOfNotNull(meta.takeIf { it.isNotBlank() }, desc).joinToString("  ·  ")
                     if (on(BarPart.DESCRIPTION) && (line.isNotEmpty() || browsing)) {
                         Spacer(Modifier.height(2.dp))
-                        ScrollingDescription(line.ifEmpty { " " }, size = 12.sp, color = colors.TextSecondary, maxLines = if (full) 2 else 1)
+                        ScrollingDescription(line.ifEmpty { " " }, size = 16.sp, color = colors.TextSecondary, maxLines = if (full) 2 else 1)
                     }
                     // The seek hint sits above the bar, so the bar's row makes room for it.
                     val seekHint = full && showProgress && timeline != null && PanelControl.TIMELINE in controls
@@ -385,7 +386,7 @@ internal fun LiveTvPlayerPanel(
                                     // Progress bar off: the times, as words.
                                     timeline != null -> LiveText(
                                         timeline.leftLabel + " – " + timeline.rightLabel + "  ·  " + timeline.status,
-                                        size = 12.sp, color = colors.TextSecondary
+                                        size = 14.sp, color = colors.TextSecondary
                                     )
                                 }
                             }
@@ -433,9 +434,9 @@ internal fun LiveTvPlayerPanel(
                             if (showClock) Spacer(Modifier.height(4.dp))
                             LiveText(
                                 stringResource(R.string.iptv_panel_up_next) + (nextTime?.let { " · " + it.substringBefore(" –") } ?: ""),
-                                size = 10.sp, weight = FontWeight.Bold, color = colors.TextTertiary
+                                size = 14.sp, weight = FontWeight.Bold, color = colors.TextTertiary
                             )
-                            LiveText(nextTitle!!, size = 13.sp, weight = FontWeight.Bold, color = colors.TextPrimary, maxLines = 2)
+                            LiveText(nextTitle!!, size = 16.sp, weight = FontWeight.Bold, color = colors.TextPrimary, maxLines = 2)
                         }
                     }
                 }
@@ -461,7 +462,7 @@ internal fun LiveTvPlayerPanel(
 private fun GlassChip(text: String) {
     LiveText(
         text,
-        size = 10.sp, weight = FontWeight.Bold, color = Color.White.copy(alpha = 0.9f),
+        size = 14.sp, weight = FontWeight.Bold, color = Color.White.copy(alpha = 0.9f),
         modifier = Modifier.clip(RoundedCornerShape(5.dp)).background(Color.White.copy(alpha = 0.14f)).padding(horizontal = 6.dp, vertical = 1.dp)
     )
 }
@@ -474,14 +475,13 @@ private fun MultiviewButton(focused: Boolean, onClick: () -> Unit) {
     Row(
         modifier = Modifier.height(29.dp).clip(shape)
             .background(if (focused) Color.White else Color.White.copy(alpha = 0.10f))
-            .border(if (focused) 2.dp else 1.dp,
-                Color.White.copy(alpha = if (focused) 0.9f else 0.16f), shape)
+            .liveFocusRing(focused, shape, BorderStroke(1.dp, Color.White.copy(alpha = 0.16f)))
             .clickable(onClick = onClick).padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Icon(Icons.Default.GridView, contentDescription = null, tint = foreground, modifier = Modifier.size(15.dp))
-        LiveText(stringResource(R.string.iptv_gg_multiview), size = 11.sp, weight = FontWeight.Bold, color = foreground)
+        LiveText(stringResource(R.string.iptv_gg_multiview), size = 14.sp, weight = FontWeight.Bold, color = foreground)
     }
 }
 
@@ -799,7 +799,7 @@ private fun RecentTile(
             // Dark, not white-tinted: stays readable over bright video regardless of what's
             // behind the (translucent) bar, instead of relying on contrast with the picture.
             .background(cell.background)
-            .border(if (focused) 2.dp else 1.dp, if (focused) cell.border else Color.White.copy(alpha = 0.12f), shape)
+            .liveFocusRing(focused, shape, BorderStroke(1.dp, Color.White.copy(alpha = 0.12f)))
     ) {
         Column(
             modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp),

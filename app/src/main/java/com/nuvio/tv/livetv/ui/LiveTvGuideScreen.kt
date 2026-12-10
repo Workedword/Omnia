@@ -7,6 +7,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -1349,8 +1350,8 @@ private fun LiveTvGuideScreenBody(
                 val sideFullWidth = 220.dp * guideScale(settings).coerceAtLeast(1f)
                 val sideTextMeasurer = androidx.compose.ui.text.rememberTextMeasurer()
                 val sideDensity = androidx.compose.ui.platform.LocalDensity.current
-                val playlistsFitWidth = remember(playlistChoices, sideFullWidth) {
-                    val fontSize = (14f * guideScale(settings)).sp
+                val playlistsFitWidth = remember(playlistChoices, sideFullWidth, settings.effectiveGuideSize) {
+                    val fontSize = (16f * guideScale(settings)).sp
                     val longest = (playlistChoices.map { it.second } + listOf("All playlists"))
                         .maxOfOrNull { t ->
                             sideTextMeasurer.measure(
@@ -1370,8 +1371,8 @@ private fun LiveTvGuideScreenBody(
                 )
                 // As wide as the longest group name needs, up to the full width and never
                 // below a small minimum. Based on every group, so it doesn't move while browsing.
-                val groupsFitWidth = remember(ui.groups, sideFullWidth, settings.showGroupCounts) {
-                    val fontSize = (14f * guideScale(settings)).sp
+                val groupsFitWidth = remember(ui.groups, sideFullWidth, settings.showGroupCounts, settings.effectiveGuideSize) {
+                    val fontSize = (16f * guideScale(settings)).sp
                     val longest = ui.groups.map { it.title }.plus("Search").maxOfOrNull { t ->
                         sideTextMeasurer.measure(
                             text = t,
@@ -1559,7 +1560,7 @@ private fun LiveTvGuideScreenBody(
                             LiveText(
                                 if (epgUnassignedOnly) stringResource(R.string.iptv_ge_epg_unassigned_channels) else guideDayLabel(windowStart, now),
                                 color = NuvioTheme.colors.TextPrimary,
-                                size = (13f * guideScale(settings)).sp,
+                                size = (16f * guideScale(settings)).sp,
                                 weight = FontWeight.Bold
                             )
                         }
@@ -1578,7 +1579,7 @@ private fun LiveTvGuideScreenBody(
                                         .align(Alignment.CenterStart)
                                         .padding(start = 6.dp),
                                     color = NuvioTheme.colors.TextSecondary,
-                                    size = (13f * guideScale(settings)).sp
+                                    size = (14f * guideScale(settings)).sp
                                 )
                             }
                             // The current time at the right end (past the last time label).
@@ -1590,7 +1591,7 @@ private fun LiveTvGuideScreenBody(
                                     .background(guideSurface())
                                     .padding(horizontal = 10.dp, vertical = 3.dp),
                                 color = NuvioTheme.colors.TextPrimary,
-                                size = (14f * guideScale(settings)).sp,
+                                size = (16f * guideScale(settings)).sp,
                                 weight = FontWeight.Bold
                             )
                             if (showMidnight) {
@@ -3067,7 +3068,7 @@ private fun GuideRow(
                     modifier = Modifier.width(gdp(9f * numberDigits + 4f)),
                     align = TextAlign.End,
                     color = if (channelFocused) cell.text else NuvioTheme.colors.TextSecondary,
-                    size = gsp(14f),
+                    size = gsp(16f),
                     weight = FontWeight.Medium
                 )
                 Spacer(Modifier.width(6.dp))
@@ -3082,12 +3083,12 @@ private fun GuideRow(
                     channel.name,
                     modifier = Modifier.weight(1f),
                     color = cell.text,
-                    size = gsp(14f),
+                    size = gsp(16f),
                     weight = if (isPlaying) FontWeight.Bold else FontWeight.Normal,
                     // "Two-line channel names": a long name wraps onto a second line instead of
                     // being cut off (no scrolling then, both lines already show).
                     maxLines = if (twoLines) 2 else 1,
-                    lineHeight = if (twoLines) gsp(16f) else androidx.compose.ui.unit.TextUnit.Unspecified,
+                    lineHeight = if (twoLines) gsp(20f) else androidx.compose.ui.unit.TextUnit.Unspecified,
                     // The row you're on scrolls a long name (also when the name itself has the highlight).
                     marquee = !twoLines && (focusColumn != null || nameFocused || moving)
                 )
@@ -3103,7 +3104,7 @@ private fun GuideRow(
                         .border(1.dp, if (channelFocused) cell.text else NuvioTheme.colors.TextTertiary, RoundedCornerShape(3.dp))
                         .padding(horizontal = 3.dp),
                     color = if (channelFocused) cell.text else NuvioTheme.colors.TextSecondary,
-                    size = gsp(9f),
+                    size = gsp(12f),
                     weight = FontWeight.Bold
                 )
                 Spacer(Modifier.width(4.dp))
@@ -3185,7 +3186,7 @@ private fun GuideRow(
                         // names also say what's on). Dim and italic: nothing's actually listed.
                         text = channel.name,
                         color = if (emptyRowFocused) emptyColors.text else NuvioTheme.colors.TextTertiary,
-                        fontSize = gsp(14f),
+                        fontSize = gsp(16f),
                         fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
                         fontWeight = if (emptyRowFocused) FontWeight.Bold else FontWeight.Normal,
                         maxLines = 1
@@ -3268,7 +3269,7 @@ private fun GuideRow(
                     )
                 }
             }
-            if (strip.isNotEmpty()) GuideRowStrip(strip, titleSize = gsp(14f), smallSize = gsp(12f), dotSize = gdp(9f), iconSize = gdp(13f))
+            if (strip.isNotEmpty()) GuideRowStrip(strip, titleSize = gsp(16f), smallSize = gsp(14f), dotSize = gdp(9f), iconSize = gdp(13f))
             focusedShow?.invoke()
             // Highlight for an empty slot under the cursor.
             if (focusColumn != null && focusedBlock != null && focusedBlock.program == null && !emptyRowFocused) {
@@ -3362,14 +3363,14 @@ private fun ProgramBlock(
                     (if (continuesLeft) "‹ " else "") + title,
                     modifier = Modifier.weight(1f, fill = false),
                     color = colors.text,
-                    size = gsp(14f),
+                    size = gsp(16f),
                     marquee = focused
                 )
                 // Extras only where there's room, so short shows keep their title.
                 if (width > 150.dp) {
                     episode?.let {
                         Spacer(Modifier.width(6.dp))
-                        LiveText(it, color = colors.text.copy(alpha = 0.6f), size = gsp(12f))
+                        LiveText(it, color = colors.text.copy(alpha = 0.6f), size = gsp(14f))
                     }
                     if (newTag) {
                         Spacer(Modifier.width(6.dp))
@@ -3392,7 +3393,7 @@ private fun ProgramBlock(
                     // Dimmer than the title, so the times sit back; a little brighter on the
                     // highlighted show so they stay readable on a solid highlight.
                     color = colors.text.copy(alpha = if (focused) 0.6f else 0.42f),
-                    size = gsp(12f),
+                    size = gsp(14f),
                     marquee = focused
                 )
             }
@@ -3948,11 +3949,11 @@ private fun PlaylistHeader(
             .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        LiveText(if (collapsed) "▸" else "▾", color = colors.text, size = gsp(13f), modifier = Modifier.width(16.dp))
+        LiveText(if (collapsed) "▸" else "▾", color = colors.text, size = gsp(14f), modifier = Modifier.width(16.dp))
         LiveText(
             name.uppercase(),
             color = colors.text,
-            size = gsp(12f),
+            size = gsp(14f),
             weight = FontWeight.Bold,
             modifier = Modifier.weight(1f),
             marquee = focused
@@ -3960,7 +3961,7 @@ private fun PlaylistHeader(
         LiveText(
             if (collapsed && containsSelected) "•" else "$groupCount",
             color = if (focused) colors.text else NuvioTheme.colors.TextTertiary,
-            size = gsp(11f)
+            size = gsp(12f)
         )
     }
 }
@@ -3977,7 +3978,7 @@ private fun GroupSearchButton(modifier: Modifier, onFocusChange: (Boolean) -> Un
             .height(gdp(30f))
             .clip(shape)
             .background(colors.background)
-            .border(if (focused) 2.dp else 1.dp, if (focused) colors.border else NuvioTheme.colors.Border, shape)
+            .liveFocusRing(focused, shape, BorderStroke(1.dp, NuvioTheme.colors.Border))
             .onFocusChanged { focused = it.isFocused; onFocusChange(it.isFocused) }
             .combinedClickable(
                 interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
@@ -3989,7 +3990,7 @@ private fun GroupSearchButton(modifier: Modifier, onFocusChange: (Boolean) -> Un
     ) {
         Icon(Icons.Default.Search, contentDescription = null, tint = colors.text, modifier = Modifier.size(gdp(16f)))
         Spacer(Modifier.width(8.dp))
-        LiveText(stringResource(R.string.nav_search), color = colors.text, size = gsp(13f), weight = FontWeight.Medium)
+        LiveText(stringResource(R.string.nav_search), color = colors.text, size = gsp(14f), weight = FontWeight.Medium)
     }
 }
 
@@ -4043,7 +4044,7 @@ private fun PlaylistColumn(
         LiveText(
             stringResource(R.string.iptv_guide_playlists_section),
             color = NuvioTheme.colors.TextTertiary,
-            size = gsp(11f),
+            size = gsp(12f),
             weight = FontWeight.Bold,
             modifier = Modifier.padding(start = 12.dp, top = 2.dp, bottom = 6.dp)
         )
@@ -4122,7 +4123,7 @@ private fun PlaylistItem(
             name,
             modifier = Modifier.weight(1f),
             color = colors.text,
-            size = gsp(14f),
+            size = gsp(16f),
             weight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
             marquee = focused
         )
@@ -4191,7 +4192,7 @@ private fun GroupItem(
             guideGroupTitle(group),
             modifier = Modifier.weight(1f),
             color = colors.text,
-            size = gsp(14f),
+            size = gsp(16f),
             weight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
             marquee = focused
         )
@@ -4211,7 +4212,7 @@ private fun GroupItem(
         } else if (moving) {
             LiveText("⇅", color = colors.text, size = gsp(16f), weight = FontWeight.Bold)
         } else if (showCount && group.id != ChannelGroup.SEARCH) {
-            LiveText(group.count.toString(), color = focusedSecondaryTextColor(focused), size = gsp(12f))
+            LiveText(group.count.toString(), color = focusedSecondaryTextColor(focused), size = gsp(14f))
         }
     }
 }
@@ -4825,7 +4826,7 @@ private fun EpgPanelButton(
         modifier = modifier
             .clip(shape)
             .background(colors.background)
-            .border(if (focused) 2.dp else 1.dp, if (focused) colors.border else NuvioTheme.colors.Border, shape)
+            .liveFocusRing(focused, shape, BorderStroke(1.dp, NuvioTheme.colors.Border))
             .onFocusChanged { focused = it.isFocused }
             .combinedClickable(
                 interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
@@ -5152,7 +5153,7 @@ internal fun LiveTextField(
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
             .background(NuvioTheme.colors.Field)
-            .border(2.dp, if (focused) NuvioTheme.colors.FocusRing else Color.Transparent, RoundedCornerShape(8.dp))
+            .liveFocusRing(focused, RoundedCornerShape(8.dp), BorderStroke(2.dp, Color.Transparent))
             .padding(horizontal = 14.dp, vertical = 12.dp)
     ) {
         if (value.isEmpty()) LiveText(hint, color = NuvioTheme.colors.TextTertiary)
@@ -5208,19 +5209,19 @@ private fun guideRowHeight(s: LiveTvSettings): Dp {
         else -> if (s.showProgramTimes) 52.dp else 38.dp
     }
     // Two-line channel names need room for two lines of the name.
-    if (!s.twoLineChannelNames || !s.showChannelNames) return h
+    if (!s.twoLineChannelNames || !s.showChannelNames) return maxOf(h, 48.dp)
     val twoLineMin = when (s.effectiveGuideSize) {
         "COMPACT" -> 40.dp
         "LARGE" -> 50.dp
         "XLARGE" -> 58.dp
         else -> 44.dp
     }
-    return maxOf(h, twoLineMin)
+    return maxOf(h, twoLineMin, 48.dp)
 }
 
 /** Guide Size: how much bigger (or smaller) the guide's text is than Standard. */
 private fun guideScale(s: LiveTvSettings): Float = when (s.effectiveGuideSize) {
-    "COMPACT" -> 0.93f
+    "COMPACT" -> 0.875f
     "LARGE" -> 1.2f
     "XLARGE" -> 1.4f
     else -> 1f
@@ -5229,10 +5230,13 @@ private fun guideScale(s: LiveTvSettings): Float = when (s.effectiveGuideSize) {
 /** The size scale for the guide parts below it (rows, groups); 1 = Standard. */
 private val LocalGuideScale = androidx.compose.runtime.compositionLocalOf { 1f }
 
-/** A text size in the guide, grown or shrunk with Guide Size. */
+/** A text size in the guide, grown or shrunk with Guide Size; never below 12 sp. */
 @Composable
 @androidx.compose.runtime.ReadOnlyComposable
-private fun gsp(v: Float): androidx.compose.ui.unit.TextUnit = (v * LocalGuideScale.current).sp
+private fun gsp(v: Float): androidx.compose.ui.unit.TextUnit {
+    val scaled = v * LocalGuideScale.current
+    return (if (v >= 12f) scaled.coerceAtLeast(12f) else scaled).sp
+}
 
 /** An icon or column size in the guide, grown with Guide Size (never smaller than Standard). */
 @Composable

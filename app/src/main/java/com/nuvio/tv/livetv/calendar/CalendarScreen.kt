@@ -3,6 +3,7 @@ package com.nuvio.tv.livetv.calendar
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -89,6 +90,7 @@ import com.nuvio.tv.livetv.ui.focusedTextColor
 import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.livetv.ui.guideBackdrop
 import com.nuvio.tv.livetv.ui.liveCellColors
+import com.nuvio.tv.livetv.ui.liveFocusRing
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -106,16 +108,13 @@ private val CARD_W = 208.dp
 private const val HELD_ROW_MS = 180L
 private const val HERO_H = 212
 
-/** Nuvio's card focus: the theme's focus ring, 2 dp, and a 1.02 scale (same as ContentCard). */
+/** Nuvio's card focus: the theme's focus ring, the 1 dp token, and a 1.02 scale (same as ContentCard). */
 private const val FOCUS_SCALE = 1.02f
-private val RING_W = 2.dp
 
 /** The theme's focus ring around [shape], only while [focused]. */
 @Composable
-private fun Modifier.focusRing(focused: Boolean, shape: androidx.compose.ui.graphics.Shape): Modifier {
-    val ring = NuvioTheme.focusRing.border(RING_W)
-    return if (focused) this.border(ring, shape) else this
-}
+private fun Modifier.focusRing(focused: Boolean, shape: androidx.compose.ui.graphics.Shape): Modifier =
+    liveFocusRing(focused, shape)
 
 /** Called when the card Back returns to (the first one, or today) gets the focus. */
 private val LocalAtHome = staticCompositionLocalOf<() -> Unit> { {} }
@@ -1840,7 +1839,7 @@ private fun Pill(text: String, selected: Boolean, modifier: Modifier = Modifier,
         modifier
             .clip(shape)
             .background(if (selected) (if (quiet) theme.Secondary.copy(alpha = 0.26f) else theme.Secondary) else colors.background)
-            .border(if (focused) 2.dp else 0.dp, colors.border, shape)
+            .liveFocusRing(focused, shape)
             .onFocusChanged { focused = it.isFocused }
             .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(horizontal = if (quiet) 11.dp else 13.dp, vertical = if (quiet) 4.dp else 6.dp)
@@ -1890,7 +1889,7 @@ private fun SwitchPill(text: String, on: Boolean, modifier: Modifier = Modifier,
         modifier
             .clip(shape)
             .background(colors.background)
-            .border(if (focused) 2.dp else 1.dp, if (focused) colors.border else NuvioTheme.colors.Border, shape)
+            .liveFocusRing(focused, shape, BorderStroke(1.dp, NuvioTheme.colors.Border))
             .onFocusChanged { focused = it.isFocused }
             .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(start = 7.dp, end = 12.dp, top = 4.dp, bottom = 4.dp),
@@ -1926,7 +1925,7 @@ private fun Segmented(
                 (if (on) selectedModifier else Modifier)
                     .clip(RoundedCornerShape(50))
                     .background(if (on) theme.Secondary else colors.background)
-                    .border(if (focused) 2.dp else 0.dp, colors.border, RoundedCornerShape(50))
+                    .liveFocusRing(focused, RoundedCornerShape(50))
                     .onFocusChanged { focused = it.isFocused }
                     .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = { onPick(id) })
                     .padding(horizontal = 11.dp, vertical = 4.dp)
@@ -1956,7 +1955,7 @@ private fun IconPill(modifier: Modifier = Modifier, onClick: () -> Unit) {
             .size(30.dp)
             .clip(shape)
             .background(colors.background)
-            .border(if (focused) 2.dp else 0.dp, colors.border, shape)
+            .liveFocusRing(focused, shape)
             .onFocusChanged { focused = it.isFocused }
             .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick),
         contentAlignment = Alignment.Center

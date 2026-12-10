@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.theme
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.unit.dp
 import com.nuvio.tv.domain.model.AppTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -15,6 +16,13 @@ class FocusRingStyleTest {
 
         assertEquals(Color(0xFF42A5F5), style.solidColor)
         assertTrue(style.brush() is SolidColor)
+    }
+
+    @Test
+    fun borderAlwaysUsesTheFocusTokenWidth() {
+        val style = createFocusRingStyle(ThemeColors.Ocean)
+
+        assertEquals(NuvioStrokes.tokens.focus, style.border(2.dp).width)
     }
 
     @Test

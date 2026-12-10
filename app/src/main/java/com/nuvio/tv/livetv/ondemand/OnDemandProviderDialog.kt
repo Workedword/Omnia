@@ -110,9 +110,9 @@ internal fun ProviderDetailDialog(
                     info?.durationText,
                     item.rating?.let { "★ $it" }
                 ).joinToString("  ·  ")
-                if (meta.isNotBlank()) LiveText(meta, color = NuvioTheme.colors.TextSecondary, size = 13.sp)
+                if (meta.isNotBlank()) LiveText(meta, color = NuvioTheme.colors.TextSecondary, size = 16.sp, lineHeight = 22.sp)
                 Spacer(Modifier.height(8.dp))
-                LiveText(info?.plot ?: if (info == null) stringResource(R.string.iptv_od_loading_details) else "", color = NuvioTheme.colors.TextSecondary, size = 13.sp, maxLines = 6)
+                LiveText(info?.plot ?: if (info == null) stringResource(R.string.iptv_od_loading_details) else "", color = NuvioTheme.colors.TextSecondary, size = 18.sp, maxLines = 6, lineHeight = 26.sp)
                 Spacer(Modifier.height(12.dp))
                 if (item.kind == VodKind.MOVIE) {
                     val versions by produceState<List<OnDemandRepository.Version>>(initialValue = emptyList(), item.uid) {
@@ -120,7 +120,7 @@ internal fun ProviderDetailDialog(
                     }
                     if (versions.size > 1) {
                         // Several copies: pick one (best quality first).
-                        LiveText(stringResource(R.string.iptv_od_choose_version), color = NuvioTheme.colors.TextSecondary, size = 13.sp)
+                        LiveText(stringResource(R.string.iptv_od_choose_version), color = NuvioTheme.colors.TextSecondary, size = 16.sp, lineHeight = 22.sp)
                         Spacer(Modifier.height(4.dp))
                         LazyColumn(modifier = Modifier.heightIn(max = 220.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             items(versions, key = { it.item.uid }) { v ->
@@ -157,7 +157,7 @@ internal fun ProviderDetailDialog(
                             }
                         }
                     } else if (info != null) {
-                        LiveText(stringResource(R.string.iptv_od_no_episodes), color = NuvioTheme.colors.TextSecondary, size = 13.sp)
+                        LiveText(stringResource(R.string.iptv_od_no_episodes), color = NuvioTheme.colors.TextSecondary, size = 16.sp, lineHeight = 22.sp)
                     }
                 }
             }
